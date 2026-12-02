@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0418">
+<title>Trivia — Stats &amp; History</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  main { max-width: 620px; }
+  .stats-head { text-align: center; padding: 8px 0 0; }
+  .stats-head h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 10vw, 3rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 6px 0 2px;
+    text-shadow: 0 0 22px rgba(168, 85, 247, 0.8);
+  }
+  .totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .total {
+    background: rgba(28, 12, 58, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px; padding: 12px 8px; text-align: center;
+  }
+  .total b {
+    display: block; font-family: var(--font-display); font-size: 1.7rem;
+    color: var(--yellow); font-variant-numeric: tabular-nums;
+  }
+  .total span { font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+  .board { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.86rem; }
+  .board th {
+    text-align: right; font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .board th:first-child, .board td:first-child { text-align: left; }
+  .board td { padding: 9px 4px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.07); font-variant-numeric: tabular-nums; }
+  .board td:first-child { font-weight: 700; max-width: 11ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .board tr.leader td { color: var(--yellow); }
+  .board .rank { color: var(--cyan); font-family: var(--font-display); width: 2ch; }
+  .board td.rank { text-align: left; }
+
+  .awards { display: grid; gap: 10px; }
+  .award {
+    background: rgba(28, 12, 58, 0.82); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 14px; padding: 12px 14px;
+  }
+  .award .k { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); }
+  .award .v { font-family: var(--font-display); font-size: 1.15rem; margin-top: 3px; letter-spacing: 0.03em; }
+  .award .d { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+
+  .round { border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; margin-bottom: 10px; background: rgba(20, 8, 40, 0.7); }
+  .round summary { padding: 12px 14px; cursor: pointer; list-style: none; display: block; }
+  .round summary::-webkit-details-marker { display: none; }
+  .round .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .round .ans { font-family: var(--font-display); font-size: 1.5rem; color: var(--yellow); font-variant-numeric: tabular-nums; }
+  .round .date { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; }
+  .round .win { font-size: 0.86rem; color: var(--cream); margin-top: 4px; }
+  .round .q { font-size: 0.82rem; color: var(--muted); margin-top: 4px; font-style: italic; }
+  .round .detail { padding: 0 14px 14px; }
+  .round .rrow { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; font-size: 0.82rem; padding: 5px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+  .round .rrow .nm { font-weight: 600; }
+  .round .rrow .fig { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+
+  .backlink { display: inline-block; margin-top: 22px; color: var(--cyan); font-size: 0.86rem; text-decoration: none; }
+  .empty { color: var(--muted); font-size: 0.9rem; padding: 20px; text-align: center; border: 1px dashed rgba(255,255,255,0.2); border-radius: 14px; }
+  .live-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="rays" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">TRIVIA<span>SHOW</span></div>
+  <nav><a class="navlink" href="/">Play</a></nav>
+</header>
+
+<main>
+  <div class="stats-head">
+    <div class="logo-sub">Hall of Fame</div>
+    <h1>Stats &amp; History</h1>
+    <p class="helper" id="liveNote">Loading the record book…</p>
+  </div>
+
+  <div class="totals" id="totals"></div>
+
+  <div class="section-title">All-time leaderboard</div>
+  <div id="boardWrap"><div class="empty">No rounds yet — play one first.</div></div>
+
+  <div class="section-title">Fun awards</div>
+  <div class="awards" id="awards"></div>
+
+  <div class="section-title">Round by round</div>
+  <div id="history"><div class="empty">Nothing in the books yet.</div></div>
+
+  <a class="backlink" href="/">← Back to the show</a>
+</main>
+
+<script type="module" src="/stats.js"></script>
+</body>
+</html>

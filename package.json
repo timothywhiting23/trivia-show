@@ -1,0 +1,23 @@
+{
+  "name": "trivia-show",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lunchtime Trivia Show — mobile-first multiplayer guessing game with a server-authoritative 25-second countdown, 1980s game-show styling, and SQLite history.",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "TRIVIA_PORT=8970 node server.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "keywords": [
+    "trivia",
+    "multiplayer",
+    "websocket",
+    "sqlite",
+    "game-show"
+  ],
+  "license": "MIT"
+}

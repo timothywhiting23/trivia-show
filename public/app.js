@@ -77,7 +77,7 @@ const confetti = (() => {
   const ctx = canvas.getContext('2d');
   let particles = [];
   let running = false;
-  const colors = ['#ff2d95', '#22e6ff', '#ffd93d', '#a855f7', '#7dff5f', '#fff4e0'];
+  const colors = ['#0047ff', '#ffd700', '#ff2020', '#ff8500', '#39ff14', '#ffffff'];
 
   function resize() {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -774,7 +774,7 @@ async function sendGuess(explicit = false) {
   const note = $('guessNote');
   if (res.ok) {
     note.textContent = `Saved ${fmt(res.value, 6)} — you can change it until zero.`;
-    note.className = 'saved-flag';
+    note.className = 'saved-flag ok';
     sound.blip(true);
   } else {
     note.textContent = res.error || 'Could not save that.';

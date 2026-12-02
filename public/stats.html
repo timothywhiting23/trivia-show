@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0418">
+<meta name="theme-color" content="#080808">
 <title>Trivia — Stats &amp; History</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
@@ -16,12 +16,12 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     margin: 6px 0 2px;
-    text-shadow: 0 0 22px rgba(168, 85, 247, 0.8);
+    text-shadow: 0 0 22px rgba(0, 71, 255, 0.75);
   }
   .totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
   .total {
-    background: linear-gradient(180deg, rgba(120, 44, 200, 0.9), rgba(66, 18, 118, 0.93));
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: linear-gradient(180deg, rgba(0, 71, 255, 0.26), rgba(10, 10, 10, 0.94));
+    border: 1px solid rgba(0, 71, 255, 0.45);
     border-radius: 14px; padding: 12px 8px; text-align: center;
   }
   .total b {
@@ -30,13 +30,13 @@
   }
   .total span { font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 
-  #boardWrap { background: rgba(46, 12, 88, 0.62); border: 1px solid rgba(255,255,255,0.14);
+  #boardWrap { background: rgba(12, 12, 12, 0.66); border: 1px solid rgba(0,71,255,0.4);
     border-radius: 14px; padding: 2px 12px 10px; }
   #boardWrap .helper { padding: 0 2px; }
   .board { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.86rem; }
   .board th {
     text-align: right; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
-    color: #f0e4ff; font-weight: 700; padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,0.22);
+    color: #ffffff; font-weight: 700; padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,0.22);
   }
   .board th:first-child, .board td:first-child { text-align: left; }
   .board td { padding: 9px 4px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.07); font-variant-numeric: tabular-nums; }
@@ -47,14 +47,14 @@
 
   .awards { display: grid; gap: 10px; }
   .award {
-    background: linear-gradient(180deg, rgba(120, 44, 200, 0.9), rgba(66, 18, 118, 0.93)); border: 1px solid rgba(255,255,255,0.14);
+    background: linear-gradient(180deg, rgba(0, 71, 255, 0.26), rgba(10, 10, 10, 0.94)); border: 1px solid rgba(0,71,255,0.45);
     border-radius: 14px; padding: 12px 14px;
   }
   .award .k { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); }
   .award .v { font-family: var(--font-display); font-size: 1.15rem; margin-top: 3px; letter-spacing: 0.03em; }
   .award .d { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
 
-  .round { border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; margin-bottom: 10px; background: rgba(45, 10, 88, 0.72); }
+  .round { border: 1px solid rgba(0,71,255,0.3); border-radius: 14px; margin-bottom: 10px; background: rgba(10, 10, 10, 0.72); }
   .round summary { padding: 12px 14px; cursor: pointer; list-style: none; display: block; }
   .round summary::-webkit-details-marker { display: none; }
   .round .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }

@@ -491,6 +491,7 @@ function renderPlay(previous) {
     $('myLockedCard').hidden = iAmHost || myGuess === null || myGuess === undefined;
     if (myGuess !== null && myGuess !== undefined) $('myLockedGuess').textContent = fmt(myGuess, 6);
     $('hostAnswerCard').hidden = !iAmHost;
+    $('lockedClaimCard').hidden = !(!iAmHost && !state.hostId);
     $('lockedSub').textContent = iAmHost
       ? 'Type the correct answer and hit submit. The reveal happens automatically on every device.'
       : 'Guesses are in the vault. The host will enter the correct answer.';
@@ -571,7 +572,7 @@ function winnerMarkup() {
   if (!results) return '';
   if (!results.winners.length) {
     return `<div class="winner-banner"><div class="winner-kicker">No guesses</div>
-      <div class="winner-name">Nobody in</div>
+      <div class="winner-name">Nobody guessed</div>
       <div class="winner-sub">The answer was ${esc(fmt(results.answer))}. Run it again!</div></div>`;
   }
   const names = results.winners.map((w) => esc(w.name)).join(' & ');
@@ -684,6 +685,10 @@ function renderRevealScreen() {
   $('questionCard').hidden = !iAmHost;
   $('questionInput').value = state.question || '';
   $('revealHostActions').hidden = !iAmHost;
+  const hasHost = Boolean(state.hostId);
+  $('revealClaimCard').hidden = iAmHost || hasHost;
+  $('revealWaiting').hidden = iAmHost || !hasHost;
+  $('revealWaiting').textContent = hasHost ? `Waiting for ${state.hostName} to open the next round…` : '';
   const winnerPlayer = state.results?.winners?.length
     ? (state.players || []).find((p) => p.name.toLowerCase() === String(state.results.winners[0].name).toLowerCase())
     : null;
@@ -712,6 +717,21 @@ $('cancelRoundBtn').addEventListener('click', () => {
   if (confirm('Cancel this round? Guesses will be discarded.')) act('/api/cancel-round');
 });
 $('nextRoundBtn').addEventListener('click', () => { sound.blip(true); act('/api/next-round'); });
+
+// A finished round with no host used to be a dead end: anyone can claim the
+// host badge and open the lobby from here.
+$('takeOverBtn').addEventListener('click', async () => {
+  sound.unlock();
+  const claim = await act('/api/host');
+  if (!claim.ok) return;
+  const next = await act('/api/next-round');
+  if (next.ok) { sound.blip(true); toast('You’re hosting — start the next round when ready.'); }
+});
+$('claimRoundBtn').addEventListener('click', async () => {
+  sound.unlock();
+  const claim = await act('/api/host');
+  if (claim.ok) toast('You’re hosting — enter the correct answer.');
+});
 $('handoffBtn').addEventListener('click', async (ev) => {
   const targetId = ev.currentTarget.dataset.target;
   if (!targetId) return;

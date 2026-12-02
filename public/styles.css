@@ -270,6 +270,9 @@ label {
 
 #nameInput { font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.06em; }
 
+/* free-text fields (question log) read better at body size than at display size */
+#questionInput { font-size: 1rem; letter-spacing: 0.01em; text-transform: none; }
+
 .bignum {
   width: 100%;
   font-family: var(--font-display);
@@ -853,7 +856,7 @@ label {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 30;
+  z-index: 2; /* behind the cards so text stays crisp at the reveal */
 }
 
 .toast {

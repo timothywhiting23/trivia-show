@@ -150,6 +150,10 @@ drives it over HTTP and WebSocket. It covers:
 
 Current state: **31 checks, 0 failures.**
 
+`scripts/probe-ws.mjs` is a one-liner connectivity probe for a deployed URL
+(`node scripts/probe-ws.mjs wss://host/ws`) — it opens the socket, says hello, waits for
+a state push and a pong, then exits non-zero if the edge drops WebSockets.
+
 ---
 
 ## Deployment (Agent37)

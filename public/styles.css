@@ -1,18 +1,19 @@
 :root {
-  --ink: #0a0418;
-  --ink-2: #150a2e;
-  --deck: #1b0d38;
-  --panel: rgba(28, 12, 58, 0.82);
-  --pink: #ff2d95;
-  --cyan: #22e6ff;
-  --yellow: #ffd93d;
-  --purple: #a855f7;
+  /* Press Your Luck board: saturated violet stage, hot magenta, turquoise, signal yellow */
+  --ink: #2b0a52;
+  --ink-2: #46127f;
+  --deck: #5a1a9e;
+  --panel: rgba(74, 22, 128, 0.86);
+  --pink: #ff2e93;
+  --cyan: #29e0e6;
+  --yellow: #ffe23d;
+  --purple: #b44cff;
   --lime: #7dff5f;
-  --cream: #fff4e0;
-  --muted: #b9a8d6;
-  --gold: #ffc843;
+  --cream: #fff7e9;
+  --muted: #d8c3f2;
+  --gold: #ffcf3d;
   --radius: 18px;
-  --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --shadow: 0 18px 40px rgba(28, 4, 58, 0.5);
   --font-display: "Impact", "Haettenschweiler", "Franklin Gothic Bold", "Arial Black", system-ui, sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color-scheme: dark;
@@ -30,10 +31,10 @@ body {
   font-family: var(--font-body);
   color: var(--cream);
   background:
-    radial-gradient(120% 80% at 50% -10%, #3a1170 0%, rgba(58, 17, 112, 0) 60%),
-    radial-gradient(90% 60% at 15% 100%, #5b1a6b 0%, rgba(91, 26, 107, 0) 65%),
-    radial-gradient(90% 60% at 90% 90%, #0d3b6e 0%, rgba(13, 59, 110, 0) 60%),
-    linear-gradient(180deg, #0a0418 0%, #140829 55%, #0a0418 100%);
+    radial-gradient(120% 80% at 50% -12%, #a34bf5 0%, rgba(163, 75, 245, 0) 64%),
+    radial-gradient(85% 60% at 8% 100%, #e8329b 0%, rgba(232, 50, 155, 0) 62%),
+    radial-gradient(85% 55% at 96% 86%, #17a7bd 0%, rgba(23, 167, 189, 0) 60%),
+    linear-gradient(180deg, #6d1db3 0%, #491094 52%, #2a0a5c 100%);
   background-attachment: fixed;
   min-height: 100dvh;
   overflow-x: hidden;
@@ -48,9 +49,10 @@ body {
   inset: -40% -40% auto -40%;
   height: 150vh;
   background: repeating-conic-gradient(from 0deg at 50% 30%,
-      rgba(255, 45, 149, 0.12) 0deg 5deg,
-      rgba(34, 230, 255, 0.08) 5deg 10deg,
-      transparent 10deg 20deg);
+      rgba(255, 46, 147, 0.18) 0deg 5deg,
+      rgba(41, 224, 230, 0.14) 5deg 10deg,
+      rgba(255, 226, 61, 0.08) 10deg 13deg,
+      transparent 13deg 20deg);
   filter: blur(1px);
   animation: spin 60s linear infinite;
   pointer-events: none;
@@ -71,7 +73,7 @@ body {
 .vignette {
   position: fixed;
   inset: 0;
-  background: radial-gradient(120% 90% at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+  background: radial-gradient(125% 95% at 50% 38%, transparent 55%, rgba(24, 2, 48, 0.42) 100%);
   pointer-events: none;
   z-index: 3;
 }
@@ -87,7 +89,7 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px;
-  background: linear-gradient(180deg, rgba(10, 4, 24, 0.92), rgba(10, 4, 24, 0.55));
+  background: linear-gradient(180deg, rgba(56, 14, 108, 0.95), rgba(56, 14, 108, 0.45));
   backdrop-filter: blur(8px);
 }
 
@@ -171,15 +173,16 @@ main {
   margin: 6px auto 10px;
   width: min(100%, 340px);
   background-image:
-    radial-gradient(circle, #ffd93d 0 2.7px, rgba(255, 217, 61, 0.12) 3.6px, transparent 4.2px),
-    radial-gradient(circle, #ff2d95 0 2.7px, rgba(255, 45, 149, 0.1) 3.6px, transparent 4.2px);
-  background-size: 24px 12px, 24px 12px;
-  background-position: 0 50%, 12px 50%;
+    radial-gradient(circle, #ffe23d 0 2.7px, rgba(255, 226, 61, 0.12) 3.6px, transparent 4.2px),
+    radial-gradient(circle, #ff2e93 0 2.7px, rgba(255, 46, 147, 0.12) 3.6px, transparent 4.2px),
+    radial-gradient(circle, #29e0e6 0 2.7px, rgba(41, 224, 230, 0.12) 3.6px, transparent 4.2px);
+  background-size: 36px 12px, 36px 12px, 36px 12px;
+  background-position: 0 50%, 12px 50%, 24px 50%;
   background-repeat: repeat-x;
   animation: bulbs 3.2s linear infinite;
   filter: drop-shadow(0 0 7px rgba(255, 217, 61, 0.5));
 }
-@keyframes bulbs { to { background-position: 24px 50%, 36px 50%; } }
+@keyframes bulbs { to { background-position: 36px 50%, 48px 50%, 60px 50%; } }
 
 .logo {
   font-family: var(--font-display);
@@ -193,7 +196,7 @@ main {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1.6px #8d1156;
+  -webkit-text-stroke: 1.8px #4a0f8f;
   filter:
     drop-shadow(3px 3px 0 rgba(255, 45, 149, 0.95))
     drop-shadow(5px 6px 0 rgba(90, 6, 52, 0.9))
@@ -222,10 +225,10 @@ main {
 /* ------------------------------------------------------------------------ cards */
 
 .card {
-  background: var(--panel);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(136, 54, 216, 0.92) 0%, rgba(78, 24, 140, 0.94) 100%);
+  border: 1px solid rgba(255, 226, 61, 0.26);
   border-radius: var(--radius);
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   padding: 18px;
   margin-top: 18px;
   position: relative;
@@ -236,7 +239,7 @@ main {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, rgba(255, 255, 255, 0.08), transparent 45%);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.1), transparent 45%);
   pointer-events: none;
 }
 
@@ -257,7 +260,7 @@ label {
   font-family: var(--font-display);
   font-size: 16px; /* iOS: never below 16px or Safari zooms on focus */
   color: var(--cream);
-  background: rgba(4, 2, 12, 0.72);
+  background: rgba(38, 9, 74, 0.78);
   border: 2px solid rgba(255, 255, 255, 0.18);
   border-radius: 14px;
   padding: 14px 16px;
@@ -265,7 +268,7 @@ label {
   transition: border-color 0.15s, box-shadow 0.15s;
   letter-spacing: 0.04em;
 }
-.input::placeholder { color: rgba(255, 244, 224, 0.52); letter-spacing: 0.08em; }
+.input::placeholder { color: rgba(255, 247, 233, 0.66); letter-spacing: 0.06em; }
 .input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34, 230, 255, 0.22); }
 
 #nameInput { font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -282,7 +285,7 @@ label {
   padding: 12px 10px;
   border-radius: 16px;
   border: 3px solid var(--yellow);
-  background: rgba(4, 2, 12, 0.85);
+  background: rgba(34, 8, 68, 0.86);
   color: var(--yellow);
   outline: none;
   box-shadow: 0 0 24px rgba(255, 217, 61, 0.25), inset 0 0 24px rgba(0, 0, 0, 0.6);
@@ -302,7 +305,7 @@ label {
   font-size: 1.7rem;
   line-height: 1;
   color: var(--cyan);
-  background: rgba(4, 2, 12, 0.85);
+  background: rgba(34, 8, 68, 0.86);
   border: 3px solid rgba(34, 230, 255, 0.55);
   border-radius: 16px;
   cursor: pointer;
@@ -488,12 +491,18 @@ label {
   border-radius: 50%;
   background:
     repeating-conic-gradient(from 0deg,
-      rgba(255, 217, 61, 0.95) 0deg 2.2deg,
-      rgba(255, 217, 61, 0.05) 2.2deg 9deg);
+      rgba(255, 226, 61, 0.98) 0deg 2.1deg,
+      transparent 2.1deg 9deg),
+    repeating-conic-gradient(from 3deg,
+      rgba(255, 46, 147, 0.95) 0deg 2.1deg,
+      transparent 2.1deg 9deg),
+    repeating-conic-gradient(from 6deg,
+      rgba(41, 224, 230, 0.95) 0deg 2.1deg,
+      transparent 2.1deg 9deg);
   -webkit-mask: radial-gradient(circle, transparent 60%, #000 61%, #000 100%);
   mask: radial-gradient(circle, transparent 60%, #000 61%, #000 100%);
   animation: spin 6s linear infinite;
-  filter: drop-shadow(0 0 10px rgba(255, 217, 61, 0.55));
+  filter: drop-shadow(0 0 12px rgba(255, 46, 147, 0.55));
   transition: filter 0.3s;
 }
 .timer-wrap.urgent .bulbs {
@@ -508,9 +517,9 @@ label {
   position: absolute;
   inset: 14%;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 30%, #2a1052 0%, #120827 70%, #08030f 100%);
-  border: 2px solid rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8), 0 0 60px rgba(168, 85, 247, 0.35);
+  background: radial-gradient(circle at 50% 28%, #8a35d8 0%, #4a1590 68%, #2c0b58 100%);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 38px rgba(30, 2, 60, 0.75), 0 0 70px rgba(180, 76, 255, 0.45);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -631,7 +640,9 @@ label {
   margin: 18px 0 0;
   padding: 16px;
   border-radius: var(--radius);
-  background: linear-gradient(180deg, rgba(255, 217, 61, 0.2), rgba(255, 45, 149, 0.14));
+  background:
+    linear-gradient(180deg, rgba(255, 226, 61, 0.24), rgba(255, 46, 147, 0.16)),
+    rgba(62, 16, 116, 0.92);
   border: 2px solid var(--yellow);
   box-shadow: 0 0 34px rgba(255, 217, 61, 0.35);
   animation: pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
@@ -641,9 +652,10 @@ label {
 .winner-kicker {
   font-family: var(--font-display);
   letter-spacing: 0.3em;
-  font-size: 0.75rem;
-  color: var(--pink);
+  font-size: 0.8rem;
+  color: #ff9ecb;
   text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(40, 0, 26, 0.7);
 }
 .winner-name {
   font-family: var(--font-display);
@@ -654,7 +666,7 @@ label {
   margin: 6px 0 2px;
   word-break: break-word;
 }
-.winner-sub { color: var(--cream); font-size: 0.92rem; opacity: 0.9; }
+.winner-sub { color: #fffdf6; font-size: 0.95rem; }
 .tie-note {
   margin-top: 10px;
   font-size: 0.85rem;
@@ -672,8 +684,8 @@ label {
   gap: 10px;
   padding: 11px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(46, 12, 88, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   margin-bottom: 8px;
   opacity: 0;
   transform: translateY(14px);
@@ -682,8 +694,10 @@ label {
 @keyframes rowin { to { opacity: 1; transform: none; } }
 
 .rank-row.first {
-  background: linear-gradient(90deg, rgba(255, 217, 61, 0.22), rgba(255, 45, 149, 0.12));
-  border-color: rgba(255, 217, 61, 0.7);
+  background:
+    linear-gradient(90deg, rgba(255, 226, 61, 0.3), rgba(255, 46, 147, 0.18)),
+    rgba(64, 18, 118, 0.94);
+  border-color: rgba(255, 226, 61, 0.75);
   box-shadow: 0 0 22px rgba(255, 217, 61, 0.22);
 }
 .rank-row.mine { outline: 2px solid rgba(34, 230, 255, 0.65); outline-offset: -2px; }
@@ -699,8 +713,8 @@ label {
 .rank-name .you { color: var(--cyan); font-size: 0.7rem; letter-spacing: 0.14em; margin-left: 6px; }
 .rank-figures {
   font-variant-numeric: tabular-nums;
-  font-size: 0.82rem;
-  color: var(--muted);
+  font-size: 0.84rem;
+  color: #ecdefd;
   text-align: right;
   white-space: nowrap;
   line-height: 1.35;
@@ -764,6 +778,12 @@ label {
   color: var(--muted);
   margin-top: 3px;
 }
+/* PYL board tiles: each podium gets its own neon edge colour */
+.podium:nth-child(4n + 1) { border-color: rgba(255, 46, 147, 0.6); }
+.podium:nth-child(4n + 2) { border-color: rgba(41, 224, 230, 0.6); }
+.podium:nth-child(4n + 3) { border-color: rgba(255, 226, 61, 0.6); }
+.podium:nth-child(4n + 4) { border-color: rgba(180, 76, 255, 0.65); }
+
 .podium.host { border-color: var(--yellow); box-shadow: 0 0 20px rgba(255, 217, 61, 0.28); }
 .podium.host .prole { color: var(--yellow); }
 .podium.me { outline: 2px solid rgba(34, 230, 255, 0.75); outline-offset: -2px; }
@@ -782,7 +802,7 @@ label {
   overflow: hidden;
   border-top: 1px solid rgba(255, 217, 61, 0.35);
   border-bottom: 1px solid rgba(255, 217, 61, 0.35);
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(31, 6, 62, 0.5);
   white-space: nowrap;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -843,7 +863,7 @@ label {
 
 .footnote {
   text-align: center;
-  color: rgba(185, 168, 214, 0.6);
+  color: rgba(255, 247, 233, 0.78);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -864,7 +884,7 @@ label {
   left: 50%;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
   transform: translate(-50%, 20px);
-  background: rgba(20, 8, 40, 0.95);
+  background: rgba(45, 10, 88, 0.96);
   border: 1px solid rgba(34, 230, 255, 0.5);
   color: var(--cream);
   padding: 10px 18px;

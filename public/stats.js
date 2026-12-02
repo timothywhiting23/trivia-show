@@ -33,10 +33,11 @@ async function load() {
     ? `Right now: ${live.hostName} is hosting · ${live.players} in the room`
     : `No host right now · ${live.players || 0} in the lobby`;
 
+  const plural = (n, one, many) => (n === 1 ? one : (many || `${one}s`));
   $('totals').innerHTML = `
-    <div class="total"><b>${data.totals.rounds}</b><span>rounds</span></div>
-    <div class="total"><b>${data.totals.players}</b><span>players</span></div>
-    <div class="total"><b>${data.totals.guesses}</b><span>guesses</span></div>`;
+    <div class="total"><b>${data.totals.rounds}</b><span>${plural(data.totals.rounds, 'round')}</span></div>
+    <div class="total"><b>${data.totals.players}</b><span>${plural(data.totals.players, 'player')}</span></div>
+    <div class="total"><b>${data.totals.guesses}</b><span>${plural(data.totals.guesses, 'guess', 'guesses')}</span></div>`;
 
   renderBoard(data.leaderboard);
   renderAwards(data.awards, data.leaderboard);
